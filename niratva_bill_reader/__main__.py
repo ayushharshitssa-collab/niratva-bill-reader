@@ -1,4 +1,4 @@
-"""python -m niratva_bill_reader bill.pdf [--gstin ...] [--name ...] [--json]"""
+"""python -m niratva_bill_reader bill.pdf [--gstin ...] [--name ...] [--json] [--excel out.xlsx]"""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,7 @@ def main() -> int:
     ap.add_argument("--gstin", help="your company's GSTIN")
     ap.add_argument("--name", help="your company's name")
     ap.add_argument("--json", action="store_true", help="print everything as JSON")
+    ap.add_argument("--excel", metavar="FILE", help="also save all bills to one Excel workbook")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -36,6 +37,9 @@ def main() -> int:
                 print(f"  [{c['level'].upper():4}] {c['message']}")
     if a.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
+    if a.excel:
+        from .excel import write_excel
+        write_excel(results, a.excel)
     return 1 if bad else 0
 
 

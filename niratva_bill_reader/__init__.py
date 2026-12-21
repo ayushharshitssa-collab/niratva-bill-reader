@@ -6,7 +6,7 @@ from pathlib import Path
 from .extractor import Unreadable, find_gstins, gstin_valid, process
 from .ocr import Ocr
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["Ocr", "Unreadable", "find_gstins", "gstin_valid", "process", "read_bill"]
 
 _ocr = Ocr()
