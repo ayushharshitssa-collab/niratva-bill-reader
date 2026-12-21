@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "niratva-bill-reader"
-version = "0.1.0"
+version = "0.2.0"
 description = "Read Indian GST bills, e-invoices and Bills of Entry offline, and check their arithmetic"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,10 +12,13 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Niratva Ventures" }]
 keywords = ["gst", "invoice", "ocr", "india", "gstin", "e-invoice", "bill-of-entry"]
-dependencies = ["pypdfium2>=4", "pillow>=10", "rapidocr>=3,<4", "onnxruntime>=1.16"]
+dependencies = ["pypdfium2>=4", "pillow>=10", "rapidocr>=3,<4", "onnxruntime>=1.16", "openpyxl>=3.1"]
 
 [project.scripts]
 niratva-bill-reader = "niratva_bill_reader.__main__:main"
+
+[project.gui-scripts]
+niratva-bill-reader-app = "niratva_bill_reader.app:main"
 
 [tool.setuptools]
 packages = ["niratva_bill_reader"]
